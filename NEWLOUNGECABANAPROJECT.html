@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 Lounge Cabana Project Workflow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { 
+            background-color: #f8fafc; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* VBR Color Palette */
+        .vbr-navy { background-color: #003366; }
+        .vbr-yellow { background-color: #f1b434; }
+        .vbr-text-navy { color: #003366; }
+        .vbr-text-yellow { color: #f1b434; }
+        .vbr-border-navy { border-color: #003366; }
+        .vbr-border-yellow { border-color: #f1b434; }
+
+        .step-bubble {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .relay-arrow {
+            position: relative;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        .relay-arrow::after {
+            content: "\f063";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 32px;
+            color: #f1b434;
+            animation: bounce 2s infinite;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-12px);}
+            60% {transform: translateY(-6px);}
+        }
+        .card-glow-orange { box-shadow: 0 0 15px rgba(241, 180, 52, 0.2); }
+        .card-glow-navy { box-shadow: 0 0 15px rgba(0, 51, 102, 0.1); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-6xl mx-auto shadow-2xl rounded-[2.5rem] overflow-hidden bg-white border border-slate-200">
+        
+        <!-- HEADER: BRANDED -->
+        <div class="vbr-navy p-10 text-white relative">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-2">
+                        <span class="vbr-yellow text-vbr-navy font-black px-3 py-1 rounded-full text-sm uppercase">Active Project</span>
+                    </div>
+                    <h1 class="text-5xl font-black uppercase tracking-tighter italic leading-none">
+                        6 New Lounge <span class="vbr-text-yellow">Cabanas</span>
+                    </h1>
+                    <p class="mt-4 text-blue-100 flex items-center justify-center md:justify-start gap-3 text-lg">
+                        <i class="fas fa-people-group vbr-text-yellow"></i> 1 Foreman + 14 Workers Team
+                    </p>
+                </div>
+                
+                <div class="flex gap-4">
+                    <div class="bg-white/10 p-4 rounded-3xl backdrop-blur-md border border-white/20 text-center w-32">
+                        <i class="fas fa-pencil-ruler text-3xl vbr-text-yellow mb-2"></i>
+                        <p class="text-[10px] uppercase font-bold text-white/70 tracking-widest">QAQC</p>
+                        <p class="text-xs font-black">Architect</p>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-3xl backdrop-blur-md border border-white/20 text-center w-32">
+                        <i class="fas fa-clipboard-list text-3xl vbr-text-yellow mb-2"></i>
+                        <p class="text-[10px] uppercase font-bold text-white/70 tracking-widest">Lead</p>
+                        <p class="text-xs font-black">Foreman</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGISTICS & PAR STOCK SECTION -->
+        <div class="p-8 bg-slate-50 border-b border-slate-200">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div class="vbr-yellow p-4 rounded-2xl shadow-lg shrink-0">
+                    <i class="fas fa-truck-moving text-white text-2xl"></i>
+                </div>
+                <div class="flex-1">
+                    <h2 class="vbr-text-navy font-black uppercase text-xl italic leading-tight">Phase 1: Supply Chain & Par Stock</h2>
+                    <p class="text-sm text-slate-500 font-medium">Logistics managed via outsourced trucks for weekly inventory replenishment.</p>
+                </div>
+                <div class="flex gap-3">
+                    <div class="bg-white px-5 py-3 rounded-2xl shadow-sm border-t-4 vbr-border-yellow">
+                        <p class="text-[10px] font-black vbr-text-navy uppercase">Regular Bamboo</p>
+                        <p class="text-xl font-black text-slate-700">400 <span class="text-xs font-normal text-slate-400">pcs</span></p>
+                    </div>
+                    <div class="bg-white px-5 py-3 rounded-2xl shadow-sm border-t-4 vbr-border-navy">
+                        <p class="text-[10px] font-black vbr-text-navy uppercase">Kulatay</p>
+                        <p class="text-xl font-black text-slate-700">100 <span class="text-xs font-normal text-slate-400">pcs</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN PRODUCTION TEAMS -->
+        <div class="p-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <!-- PRODUCTION YARD (LEFT) -->
+            <div class="lg:col-span-4 space-y-8">
+                <div class="flex items-center gap-3 border-b-2 border-slate-100 pb-2">
+                    <i class="fas fa-warehouse vbr-text-navy"></i>
+                    <h3 class="vbr-text-navy font-black text-sm uppercase tracking-[0.2em] italic">Yard Production</h3>
+                </div>
+                
+                <!-- Team A -->
+                <div class="bg-white p-6 rounded-[2rem] border border-slate-200 card-glow-navy relative group">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="step-bubble vbr-navy text-white shadow-md">A</div>
+                        <span class="vbr-navy text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">2 Workers</span>
+                    </div>
+                    <h4 class="text-lg font-black vbr-text-navy uppercase italic">Bamboo Treatment</h4>
+                    <div class="mt-3 space-y-2">
+                        <div class="flex items-center gap-2 text-xs text-slate-600">
+                            <i class="fas fa-check vbr-text-yellow"></i> Chemical Cleaning/Prep
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-slate-600">
+                            <i class="fas fa-check vbr-text-yellow"></i> Size Sorting & Storage
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team B -->
+                <div class="bg-white p-6 rounded-[2rem] border border-slate-200 card-glow-navy relative group">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="step-bubble vbr-navy text-white shadow-md">B</div>
+                        <span class="vbr-navy text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">3 Workers</span>
+                    </div>
+                    <h4 class="text-lg font-black vbr-text-navy uppercase italic">Component Prep</h4>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Continuous production of <strong class="vbr-text-navy underline font-bold">"Patpat" (Bamboo Slats)</strong> to keep assembly teams moving.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SITE DEPLOYMENT (RIGHT) -->
+            <div class="lg:col-span-8 space-y-6">
+                <div class="flex items-center gap-3 border-b-2 border-slate-100 pb-2">
+                    <i class="fas fa-umbrella-beach vbr-text-navy"></i>
+                    <h3 class="vbr-text-navy font-black text-sm uppercase tracking-[0.2em] italic">Resort Implementation</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Team D (The Excavators) -->
+                    <div class="bg-amber-50 p-8 rounded-[2.5rem] border-2 border-amber-200 card-glow-orange relative">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="step-bubble vbr-yellow text-white text-xl">D</div>
+                                <div>
+                                    <h4 class="text-2xl font-black vbr-text-navy uppercase italic leading-none">Site Prep Team</h4>
+                                    <p class="text-xs font-bold text-amber-700 mt-1 uppercase tracking-widest">4 Workers + Foreman Primary Focus</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-amber-100">
+                                <i class="fas fa-fist-raised text-amber-500 mb-2"></i>
+                                <p class="text-xs font-black text-slate-400 uppercase">Task 1</p>
+                                <p class="text-sm font-bold vbr-text-navy italic">Post Excavation</p>
+                                <p class="text-[10px] text-slate-500 mt-1">Digging around 4 posts to unlock structural movement.</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-amber-100">
+                                <i class="fas fa-up-long text-amber-500 mb-2"></i>
+                                <p class="text-xs font-black text-slate-400 uppercase">Task 2</p>
+                                <p class="text-sm font-bold vbr-text-navy italic">Manual Elevation</p>
+                                <p class="text-[10px] text-slate-500 mt-1">Lifting roof to 6'2" - 6'4" height clearance.</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-amber-100">
+                                <i class="fas fa-tools text-amber-500 mb-2"></i>
+                                <p class="text-xs font-black text-slate-400 uppercase">Task 3</p>
+                                <p class="text-sm font-bold vbr-text-navy italic">Support Prep</p>
+                                <p class="text-[10px] text-slate-500 mt-1">Preparing "Abang" (anchors) for the platform team.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex justify-end">
+                            <div class="bg-amber-500 text-white px-6 py-2 rounded-full text-xs font-black uppercase tracking-tighter flex items-center gap-2">
+                                Team D Moves to Next Cabana <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Hand-off Arrow -->
+                    <div class="relay-arrow"></div>
+
+                    <!-- Team C (The Builders) - UPDATED FOR READABILITY -->
+                    <div class="bg-white p-8 rounded-[2.5rem] border-2 vbr-border-navy shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 vbr-navy opacity-5 -mr-10 -mt-10 rounded-full"></div>
+                        
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="step-bubble vbr-navy text-white text-xl">C</div>
+                                <div>
+                                    <h4 class="text-2xl font-black vbr-text-navy uppercase italic leading-none">Assembly & Forming Team</h4>
+                                    <p class="text-xs font-bold text-slate-400 mt-1 uppercase tracking-widest">5 Workers + Foreman Support</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+                            <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <i class="fas fa-cubes vbr-text-navy text-lg"></i>
+                                    <h5 class="text-sm font-black vbr-text-navy uppercase italic">Prefab Yard Phase</h5>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Mass producing <strong class="vbr-text-navy">Bamboo Platforms</strong> and <strong>Hardwood Casing</strong>. Pre-building components saves time onsite.
+                                </p>
+                            </div>
+                            <div class="vbr-navy p-6 rounded-3xl shadow-lg">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <i class="fas fa-map-pin vbr-text-yellow text-lg"></i>
+                                    <h5 class="text-sm font-black vbr-text-yellow uppercase italic">Onsite Installation</h5>
+                                </div>
+                                <p class="text-sm text-white leading-relaxed opacity-90">
+                                    Final placement of platforms and overhead storage shelves once Team D provides the cleared site.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FINAL LEGEND -->
+        <div class="p-8 bg-slate-900 text-white flex flex-wrap justify-between items-center gap-6">
+            <div class="flex items-center gap-4">
+                <div class="vbr-yellow w-12 h-1 rounded-full"></div>
+                <p class="text-xs font-black uppercase tracking-widest italic">Virgin Beach Resort Project Protocol</p>
+            </div>
+            <div class="flex gap-8">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-400">
+                    <i class="fas fa-camera text-vbr-yellow"></i> Daily Photo Log
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-400">
+                    <i class="fas fa-clipboard-check text-vbr-yellow"></i> AM/PM Progress Reports
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
